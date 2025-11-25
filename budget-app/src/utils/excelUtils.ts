@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { BudgetPosition } from '../types/budget';
+import type { BudgetPosition } from '../types/budget';
 
 export const parseExcelFile = (file: File): Promise<BudgetPosition[]> => {
   return new Promise((resolve, reject) => {

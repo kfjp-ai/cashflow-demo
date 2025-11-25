@@ -1,4 +1,4 @@
-import { BudgetPosition } from '../types/budget';
+import type { BudgetPosition } from '../types/budget';
 
 export const generateDemoData = (): BudgetPosition[] => {
   const currentYear = new Date().getFullYear();

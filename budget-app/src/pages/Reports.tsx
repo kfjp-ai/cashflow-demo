@@ -112,16 +112,19 @@ const Reports: React.FC = () => {
           <ResponsiveContainer width="100%" height={400}>
             <PieChart>
               <Pie
-                data={categoryData}
+                data={categoryData as any}
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={(entry) => `${entry.category} (${entry.percentage.toFixed(1)}%)`}
+                label={(props: any) => {
+                  const data = categoryData[props.index];
+                  return `${data.category} (${data.percentage.toFixed(1)}%)`;
+                }}
                 outerRadius={120}
                 fill="#8884d8"
                 dataKey="totalAmount"
               >
-                {categoryData.map((entry, index) => (
+                {categoryData.map((_entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>

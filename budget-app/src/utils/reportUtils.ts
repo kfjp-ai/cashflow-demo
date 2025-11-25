@@ -1,4 +1,4 @@
-import { BudgetPosition, KostenstelleSummary, CategorySummary } from '../types/budget';
+import type { BudgetPosition, KostenstelleSummary, CategorySummary } from '../types/budget';
 
 export const calculateKostenstelleSummary = (positions: BudgetPosition[]): KostenstelleSummary[] => {
   const summaryMap = new Map<string, KostenstelleSummary>();
